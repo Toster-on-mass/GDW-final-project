@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 public class BulletScript : MonoBehaviour
@@ -9,6 +10,7 @@ public class BulletScript : MonoBehaviour
     public Vector3 minimumScale = new Vector3(0.1f,0.1f,0.1f);
     public float speed = 10.0f;
     public bool fired = false;
+    public float lastTime = 1.5f;
 
     void Start()
     {
@@ -21,6 +23,7 @@ public class BulletScript : MonoBehaviour
         if (fired)
         {
             FiredLogic();
+            StartCoroutine(WaitForEnd());
         }
         else
         {
@@ -57,5 +60,11 @@ public class BulletScript : MonoBehaviour
             chargeAmount = maxCharge;
         }
         transform.localScale = new Vector3(1.0f, 1.0f, 1.0f)*chargeAmount + minimumScale;
+    }
+
+    IEnumerator WaitForEnd()
+    {
+        yield return new WaitForSeconds(lastTime);
+        Destroy(gameObject);
     }
 }

@@ -5,18 +5,55 @@ public class PlayerProjectileAimerScript : MonoBehaviour
     public float positionOffset = 1.0f;
     public PlayerMovementScript playerMovement;
 
+    public GameObject bulletPrefab;
+    public BulletScript activeBullet;
+
+    public InputSystem_Actions controls;
+
     void Start()
     {
-        
+        controls = new InputSystem_Actions();
+        controls.Enable();
+    }
+    private void OnDisable()
+    {
+        controls.Disable();
     }
 
     // Update is called once per frame
     void Update()
     {
         GetPosition();
+        BulletLogic();
     }
 
     void GetPosition()
+    {
+        Vector2 aimDir = GetAimDir();
+        Vector3 transformOffset = new Vector3(aimDir.x, aimDir.y, 0) * positionOffset;
+        transform.position = playerMovement.gameObject.transform.position + transformOffset;
+    }
+
+    void BulletLogic()
+    {
+        if (controls.Player.Attack.triggered && activeBullet == null)
+        {
+            activeBullet = Instantiate(bulletPrefab).GetComponent<BulletScript>();
+        }
+        else if (controls.Player.Attack.WasReleasedThisFrame())
+        {
+            activeBullet.direction = GetAimDir();
+            activeBullet.fired = true;
+            activeBullet = null;
+        }
+
+        if (activeBullet != null)
+        {
+            activeBullet.transform.position = transform.position;
+        }
+    }
+
+    Vector2 GetAimDir()
     {
         Vector2 aimDir = playerMovement.vecAimingDirection;
 
@@ -36,8 +73,8 @@ public class PlayerProjectileAimerScript : MonoBehaviour
         }
 
         aimDir = Denormalize(aimDir);
-        Vector3 transformOffset = new Vector3(aimDir.x, aimDir.y, 0) * positionOffset;
-        transform.position = playerMovement.gameObject.transform.position + transformOffset;
+
+        return aimDir;
     }
 
     Vector2 Denormalize(Vector2 startingVec)
