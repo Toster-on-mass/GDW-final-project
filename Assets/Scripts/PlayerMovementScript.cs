@@ -14,7 +14,7 @@ public class PlayerMovementScript : MonoBehaviour
 
     // To be used by the aiming of the player
     public float LRFacingDirection = 1;
-    public Vector2 VecAimingDirection = Vector2.right;
+    public Vector2 vecAimingDirection = Vector2.right;
 
 
 
@@ -45,9 +45,13 @@ public class PlayerMovementScript : MonoBehaviour
     {
 
         Vector2 inputDirection = controls.Player.Move.ReadValue<Vector2>();
+        inputDirection = Denormalize(inputDirection);
         playerRB.linearVelocity = new Vector3(inputDirection.x*(moveSpeed*Time.deltaTime), playerRB.linearVelocity.y, playerRB.linearVelocity.z);
-        VecAimingDirection = inputDirection;
-        LRFacingDirection = inputDirection.x;
+        vecAimingDirection = inputDirection;
+        if (inputDirection.x != 0)
+        {
+            LRFacingDirection = inputDirection.x;
+        }
         Debug.Log(inputDirection);
     }
 
@@ -73,5 +77,30 @@ public class PlayerMovementScript : MonoBehaviour
     public bool OnGroundCheck()
     {
         return (transform.position.y < -2.0f);
+    }
+
+    Vector2 Denormalize(Vector2 startingVec)
+    {
+        Vector2 newVec = new Vector2();
+
+        if (startingVec.x > 0)
+        {
+            newVec = new Vector2(1, 0);
+        }
+        else if (startingVec.x < 0)
+        {
+            newVec = new Vector2(-1, 0);
+        }
+
+        if (startingVec.y > 0)
+        {
+            newVec = new Vector2(newVec.x, 1);
+        }
+        else if (startingVec.y < 0)
+        {
+            newVec = new Vector2(newVec.x, -1);
+        }
+
+        return newVec;
     }
 }
