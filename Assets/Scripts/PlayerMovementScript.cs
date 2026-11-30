@@ -33,7 +33,12 @@ public class PlayerMovementScript : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        DoGravity();
         LeftRightMovement();
+        if (controls.Player.Jump.triggered && OnGroundCheck())
+        {
+            DoJump();
+        }
     }
 
     void LeftRightMovement()
@@ -44,5 +49,29 @@ public class PlayerMovementScript : MonoBehaviour
         VecAimingDirection = inputDirection;
         LRFacingDirection = inputDirection.x;
         Debug.Log(inputDirection);
+    }
+
+
+    void DoGravity()
+    {
+        if (controls.Player.Jump.IsPressed() && playerRB.linearVelocity.y > 0)
+        {
+            playerRB.linearVelocity = new Vector3(playerRB.linearVelocity.x, playerRB.linearVelocity.y + (-gravityStrength * holdJumpGravityMult * Time.deltaTime), playerRB.linearVelocity.z);
+        }
+        else
+        {
+            playerRB.linearVelocity = new Vector3(playerRB.linearVelocity.x, playerRB.linearVelocity.y + (-gravityStrength * Time.deltaTime), playerRB.linearVelocity.z);
+        }
+    }
+    
+    public void DoJump()
+    {
+        playerRB.linearVelocity = new Vector3(playerRB.linearVelocity.x, 0, playerRB.linearVelocity.z);
+        playerRB.AddForce(new Vector3(0, jumpPower, 0),ForceMode.Impulse);
+    }
+
+    public bool OnGroundCheck()
+    {
+        return (transform.position.y < -2.0f);
     }
 }
