@@ -1,0 +1,61 @@
+using UnityEngine;
+
+public class BulletScript : MonoBehaviour
+{
+    public Vector2 direction = new Vector2();
+    public float maxCharge = 1.0f;
+    public float chargeAmount = 0.0f;
+    public float chargeIncrease = 0.5f;
+    public Vector3 minimumScale = new Vector3(0.1f,0.1f,0.1f);
+    public float speed = 10.0f;
+    public bool fired = false;
+
+    void Start()
+    {
+        
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        if (fired)
+        {
+            FiredLogic();
+        }
+        else
+        {
+            ChargeLogic();
+        }
+    }
+
+    void FiredLogic()
+    {
+        transform.Translate(direction * speed * Time.deltaTime);
+    }
+
+    private void OnCollisionEnter(Collision collision)
+    {
+        if (fired)
+        {
+            if (collision.gameObject.CompareTag("Wall"))
+            {
+                Destroy(gameObject);
+            }
+            if (collision.gameObject.CompareTag("Ground"))
+            {
+                Destroy(gameObject);
+            }
+        }
+        
+    }
+
+    void ChargeLogic()
+    {
+        chargeAmount += chargeIncrease * Time.deltaTime;
+        if (chargeAmount > maxCharge)
+        {
+            chargeAmount = maxCharge;
+        }
+        transform.localScale = new Vector3(1.0f, 1.0f, 1.0f)*chargeAmount + minimumScale;
+    }
+}
