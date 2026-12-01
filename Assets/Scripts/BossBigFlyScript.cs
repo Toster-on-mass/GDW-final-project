@@ -1,7 +1,15 @@
+using System.Collections;
 using UnityEngine;
 
 public class BossBigFlyScript : MonoBehaviour
 {
+
+    // 0 - Idle
+    // 1 - Dynamite
+    // 2 - Big Bomb
+    public int activeState = 0;
+
+    public float attackWaitTime = 3.0f;
 
     public bool moving = true;
     public float bounceDistance = 7.0f;
@@ -10,7 +18,7 @@ public class BossBigFlyScript : MonoBehaviour
 
     void Start()
     {
-        
+        ChangeState(0);
     }
 
     // Update is called once per frame
@@ -20,6 +28,11 @@ public class BossBigFlyScript : MonoBehaviour
         {
             Move();
         }
+    }
+
+    void ChangeState(int newState)
+    {
+
     }
 
     void Move()
@@ -34,5 +47,11 @@ public class BossBigFlyScript : MonoBehaviour
         }
         transform.Translate(new Vector3(1, 0, 0) * moveDir * moveSpeed * Time.deltaTime);
 
+    }
+
+    IEnumerator WaitForNextAttack()
+    {
+        yield return new WaitForSeconds(attackWaitTime);
+        ChangeState(1);
     }
 }
