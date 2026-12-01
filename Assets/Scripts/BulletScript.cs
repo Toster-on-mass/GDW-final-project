@@ -5,6 +5,7 @@ public class BulletScript : MonoBehaviour
 {
     public Vector2 direction = new Vector2();
     public float maxCharge = 1.0f;
+    public float chargeJumpThreshold = 0.4f;
     public float chargeAmount = 0.0f;
     public float chargeIncrease = 0.5f;
     public Vector3 minimumScale = new Vector3(0.1f,0.1f,0.1f);

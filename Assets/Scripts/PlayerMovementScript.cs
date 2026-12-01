@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -15,6 +16,8 @@ public class PlayerMovementScript : MonoBehaviour
     // To be used by the aiming of the player
     public float LRFacingDirection = 1;
     public Vector2 vecAimingDirection = Vector2.right;
+    public bool bulletBounceSpaceHold = false;
+    public float bulletBounceSpaceHoldTime = 0.3f;
 
 
 
@@ -52,13 +55,12 @@ public class PlayerMovementScript : MonoBehaviour
         {
             LRFacingDirection = inputDirection.x;
         }
-        Debug.Log(inputDirection);
     }
 
 
     void DoGravity()
     {
-        if (controls.Player.Jump.IsPressed() && playerRB.linearVelocity.y > 0)
+        if ((controls.Player.Jump.IsPressed() || bulletBounceSpaceHold) && playerRB.linearVelocity.y > 0)
         {
             playerRB.linearVelocity = new Vector3(playerRB.linearVelocity.x, playerRB.linearVelocity.y + (-gravityStrength * holdJumpGravityMult * Time.deltaTime), playerRB.linearVelocity.z);
         }
@@ -77,6 +79,18 @@ public class PlayerMovementScript : MonoBehaviour
     public bool OnGroundCheck()
     {
         return (transform.position.y < -2.0f);
+    }
+
+    public void BulletBounceStart()
+    {
+        bulletBounceSpaceHold = true;
+        StartCoroutine(BulletBounceHoldTimer());
+    }
+
+    IEnumerator BulletBounceHoldTimer()
+    {
+        yield return new WaitForSeconds(bulletBounceSpaceHoldTime);
+        bulletBounceSpaceHold = false;
     }
 
     Vector2 Denormalize(Vector2 startingVec)

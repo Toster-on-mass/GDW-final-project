@@ -127,8 +127,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BulletScript
   direction: {x: 1, y: 0}
   maxCharge: 0.5
+  chargeJumpThreshold: 0.25
   chargeAmount: 0
-  chargeIncrease: 0.5
+  chargeIncrease: 0.7
   minimumScale: {x: 0.3, y: 0.3, z: 0.3}
-  speed: 10
+  speed: 13
   fired: 0
+  lastTime: 1.5

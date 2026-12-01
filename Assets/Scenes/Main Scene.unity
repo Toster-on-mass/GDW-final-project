@@ -279,6 +279,8 @@ MonoBehaviour:
   holdJumpGravityMult: 0.2
   LRFacingDirection: 1
   vecAimingDirection: {x: 1, y: 0}
+  bulletBounceSpaceHold: 0
+  bulletBounceSpaceHoldTime: 0.2
 --- !u!1 &681623151
 GameObject:
   m_ObjectHideFlags: 0

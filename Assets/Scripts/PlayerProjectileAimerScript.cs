@@ -43,8 +43,10 @@ public class PlayerProjectileAimerScript : MonoBehaviour
         else if (controls.Player.Attack.WasReleasedThisFrame())
         {
             activeBullet.direction = GetAimDir();
+            BulletJumpCheck();
             activeBullet.fired = true;
             activeBullet = null;
+            
         }
 
         if (activeBullet != null)
@@ -77,6 +79,18 @@ public class PlayerProjectileAimerScript : MonoBehaviour
         return aimDir;
     }
 
+    void BulletJumpCheck()
+    {
+        Vector2 aimDir = GetAimDir();
+        if (aimDir.y == -1.0f)
+        {
+            if (activeBullet.chargeAmount > activeBullet.chargeJumpThreshold)
+            {
+                playerMovement.DoJump();
+                playerMovement.BulletBounceStart();
+            }
+        }
+    }
     Vector2 Denormalize(Vector2 startingVec)
     {
         Vector2 newVec = new Vector2();
