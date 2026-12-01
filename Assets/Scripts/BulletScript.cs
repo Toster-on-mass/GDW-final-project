@@ -68,4 +68,9 @@ public class BulletScript : MonoBehaviour
         yield return new WaitForSeconds(lastTime);
         Destroy(gameObject);
     }
+
+    public float CalculateDamage()
+    {
+        return Mathf.Pow(4, ((chargeAmount * 3) + 1)); //(4)**((chargeAmount*3)+1)
+    }
 }
