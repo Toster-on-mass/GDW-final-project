@@ -41,6 +41,7 @@ public class BulletScript : MonoBehaviour
     {
         if (fired)
         {
+            Debug.Log("whyyyyy");
             if (collision.gameObject.CompareTag("Wall"))
             {
                 Destroy(gameObject);
@@ -51,6 +52,29 @@ public class BulletScript : MonoBehaviour
             }
         }
         
+    }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        if (fired)
+        {
+            Debug.Log("oijrgiorg");
+            if (other.CompareTag("Boss"))
+            {
+                Debug.Log("aaaaaaaaa");
+                other.GetComponent<BossHurtbox>().TakeDamage(CalculateDamage());
+                Destroy(gameObject);
+            }
+            
+            if (other.CompareTag("Wall"))
+            {
+                Destroy(gameObject);
+            }
+            if (other.CompareTag("Ground"))
+            {
+                Destroy(gameObject);
+            }
+        }
     }
 
     void ChargeLogic()
