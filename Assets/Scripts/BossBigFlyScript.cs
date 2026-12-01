@@ -26,11 +26,11 @@ public class BossBigFlyScript : MonoBehaviour
     {
         if (transform.position.x > bounceDistance)
         {
-            moveDir *= -1;
+            moveDir = -1;
         }
         else if (transform.position.x < -bounceDistance)
         {
-            moveDir *= -1;
+            moveDir = 1;
         }
         transform.Translate(new Vector3(1, 0, 0) * moveDir * moveSpeed * Time.deltaTime);
 
