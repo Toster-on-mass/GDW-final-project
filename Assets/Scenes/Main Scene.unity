@@ -1438,6 +1438,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Phase2Boss
       objectReference: {fileID: 0}
+    - target: {fileID: 4309745183493018987, guid: 54cf20f8f9856f346936561bc81d738e, type: 3}
+      propertyPath: frictionAmount
+      value: 0.8
+      objectReference: {fileID: 0}
     - target: {fileID: 5613862324265547854, guid: 54cf20f8f9856f346936561bc81d738e, type: 3}
       propertyPath: m_LocalPosition.x
       value: 3.0492315
