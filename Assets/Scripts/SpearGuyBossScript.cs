@@ -16,8 +16,6 @@ public class SpearGuyBossScript : MonoBehaviour
     public float dashTime = 0.5f;
     public float jumpWaitTime = 0.3f;
     public bool doingGravity = true;
-    public bool doingFriction = true;
-    public float frictionAmount = 5.0f;
     public float floorPos = -2.0f;
     public float sideWalls = 7.5f;
     private Rigidbody bossRB;
@@ -38,10 +36,6 @@ public class SpearGuyBossScript : MonoBehaviour
         {
             GravityLogic();
         }
-        if (doingFriction)
-        {
-            //FrictionLogic();
-        }
         WallBounceLogic();
     }
 
@@ -52,12 +46,6 @@ public class SpearGuyBossScript : MonoBehaviour
         {
             transform.position = new Vector3(transform.position.x, floorPos, transform.position.z);
         }
-    }
-
-    void FrictionLogic()
-    {
-        float frictionRatio = 1 / (1 - (Time.deltaTime * frictionAmount));
-        bossRB.linearVelocity = new Vector3(bossRB.linearVelocity.x*frictionRatio,bossRB.linearVelocity.y,bossRB.linearVelocity.z);
     }
 
     void WallBounceLogic()
@@ -94,8 +82,7 @@ public class SpearGuyBossScript : MonoBehaviour
     IEnumerator WaitForNextAttack()
     {
         doingGravity = true;
-        doingFriction = true;
-        //bossRB.linearVelocity = new Vector3(0, 0, 0);
+        bossRB.linearVelocity = new Vector3(0, 0, 0);
         yield return new WaitForSeconds(attackWaitTime + Random.Range(-0.3f, 0.3f));
 
         int randNumber = Random.Range(1, 4);
@@ -113,10 +100,8 @@ public class SpearGuyBossScript : MonoBehaviour
     IEnumerator DashAttack()
     {
         doingGravity = false;
-        doingFriction = true;
-        //bossRB.linearVelocity = new Vector3(0,0,0);
+        bossRB.linearVelocity = new Vector3(0,0,0);
         yield return new WaitForSeconds(0.4f);
-        doingFriction = false;
         bossRB.linearVelocity = new Vector3(dashSpeed * facingDir, 0, bossRB.linearVelocity.z);
         yield return new WaitForSeconds(dashTime + Random.Range(-0.1f, 0.1f));
         ChangeState(0);
@@ -125,8 +110,6 @@ public class SpearGuyBossScript : MonoBehaviour
     IEnumerator JumpBack()
     {
         doingGravity = true;
-        doingFriction = false;
-        bossRB.linearVelocity = new Vector3(0, 0, 0);
         bossRB.AddForce(new Vector3(jumpBackPower * -facingDir, jumpPower, 0), ForceMode.Impulse);
         yield return new WaitForSeconds(jumpWaitTime);
 
