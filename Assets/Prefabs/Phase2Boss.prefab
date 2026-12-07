@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 4583941976747663236}
   - component: {fileID: 286411354144854937}
   - component: {fileID: 4309745183493018987}
+  - component: {fileID: 5472239446881262281}
   m_Layer: 0
   m_Name: Phase2Boss
   m_TagString: Boss
@@ -164,3 +165,16 @@ MonoBehaviour:
   doingGravity: 1
   floorPos: -2
   sideWalls: 7.5
+--- !u!114 &5472239446881262281
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2326473123638175062}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 80bd285c165b73c48a02719b36643d7e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BossHurtbox
+  bossManager: {fileID: 0}

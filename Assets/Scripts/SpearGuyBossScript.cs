@@ -135,4 +135,9 @@ public class SpearGuyBossScript : MonoBehaviour
             facingDir = -1.0f;
         }
     }
+
+    public void Death()
+    {
+        Destroy(gameObject);
+    }
 }

@@ -103,4 +103,8 @@ public class BossBigFlyScript : MonoBehaviour
     {
         GameObject bombInt = Instantiate(bigBombPrefab, transform.position + new Vector3(0, 2.0f, 0), bigBombPrefab.transform.rotation);
     }
+    public void Death()
+    {
+        Destroy(gameObject);
+    }
 }
