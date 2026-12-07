@@ -154,7 +154,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DynomiteScript
   dynRB: {fileID: 0}
-  upImpulse: 5
-  sideInpulse: 2.5
+  upImpulse: 0.4
+  sideInpulse: 0.8
   facingDirection: -1
-  sideTheshold: 8
+  sideTheshold: 7.5

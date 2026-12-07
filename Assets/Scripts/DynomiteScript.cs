@@ -1,5 +1,6 @@
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 public class DynomiteScript : MonoBehaviour
 {
@@ -9,6 +10,7 @@ public class DynomiteScript : MonoBehaviour
     public float sideInpulse = 10.0f;
     public float facingDirection = -1.0f;
     public float sideTheshold = 7.0f;
+    public float bottomDirection = -2.7f;
 
     void Start()
     {
@@ -20,6 +22,7 @@ public class DynomiteScript : MonoBehaviour
     void Update()
     {
         SideBounceCheck();
+        BottomCheck();
     }
 
     void SideBounceCheck()
@@ -31,6 +34,13 @@ public class DynomiteScript : MonoBehaviour
         else if (transform.position.x < -sideTheshold)
         {
             dynRB.linearVelocity = new Vector3(Mathf.Abs(dynRB.linearVelocity.x), dynRB.linearVelocity.y, dynRB.linearVelocity.z);
+        }
+    }
+    void BottomCheck()
+    {
+        if (transform.position.y < bottomDirection)
+        {
+            Destroy(gameObject);
         }
     }
 }

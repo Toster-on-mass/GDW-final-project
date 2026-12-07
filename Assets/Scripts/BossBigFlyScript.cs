@@ -16,6 +16,8 @@ public class BossBigFlyScript : MonoBehaviour
     public float moveSpeed = 20.0f;
     public float moveDir = -1.0f;
 
+    public GameObject dynPrefab;
+
     void Start()
     {
         ChangeState(0);
@@ -32,7 +34,19 @@ public class BossBigFlyScript : MonoBehaviour
 
     void ChangeState(int newState)
     {
+        Debug.Log("State Change");
+        if (newState == 0)
+        {
+            StartCoroutine(WaitForNextAttack());
+        }
+        else if (newState == 1)
+        {
+            StartCoroutine(ThreeDropAttack());
+        }
+        else if (newState == 2)
+        {
 
+        }
     }
 
     void Move()
@@ -53,5 +67,24 @@ public class BossBigFlyScript : MonoBehaviour
     {
         yield return new WaitForSeconds(attackWaitTime);
         ChangeState(1);
+    }
+
+    IEnumerator ThreeDropAttack()
+    {
+        Debug.Log("ThreeDrop");
+        yield return new WaitForSeconds(0.8f);
+        SpawnDyn();
+        yield return new WaitForSeconds(0.8f);
+        SpawnDyn();
+        yield return new WaitForSeconds(0.8f);
+        SpawnDyn();
+        yield return new WaitForSeconds(0.8f);
+        ChangeState(0);
+    }
+
+    void SpawnDyn()
+    {
+        GameObject dymInt = Instantiate(dynPrefab,transform.position,dynPrefab.transform.rotation);
+        dymInt.GetComponent<DynomiteScript>().facingDirection = moveDir;
     }
 }
