@@ -286,6 +286,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 316618f0137ba9049863c930115e4277, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BossBigFlyScript
+  activeState: 0
+  attackWaitTime: 3
   moving: 1
   bounceDistance: 7
   moveSpeed: 7
@@ -1576,7 +1578,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8115554619769185160, guid: 23ff5e4af8380fc4d9e985207843956c, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -4.3
+      value: -15.15
       objectReference: {fileID: 0}
     - target: {fileID: 8115554619769185160, guid: 23ff5e4af8380fc4d9e985207843956c, type: 3}
       propertyPath: m_LocalPosition.y
