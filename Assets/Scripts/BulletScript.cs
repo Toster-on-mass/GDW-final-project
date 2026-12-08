@@ -41,7 +41,6 @@ public class BulletScript : MonoBehaviour
     {
         if (fired)
         {
-            Debug.Log("whyyyyy");
             if (collision.gameObject.CompareTag("Wall"))
             {
                 Destroy(gameObject);
@@ -58,10 +57,8 @@ public class BulletScript : MonoBehaviour
     {
         if (fired)
         {
-            Debug.Log("oijrgiorg");
             if (other.CompareTag("Boss"))
             {
-                Debug.Log("aaaaaaaaa");
                 other.GetComponent<BossHurtbox>().TakeDamage(CalculateDamage());
                 Destroy(gameObject);
             }

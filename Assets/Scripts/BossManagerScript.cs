@@ -43,6 +43,7 @@ public class BossManagerScript : MonoBehaviour
             savedBoss2.GetComponent<SpearGuyBossScript>().Death();
             NextPhase();
         }
+
     }
 
     void NextPhase()

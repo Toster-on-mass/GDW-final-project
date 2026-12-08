@@ -35,7 +35,6 @@ public class BossBigFlyScript : MonoBehaviour
 
     void ChangeState(int newState)
     {
-        Debug.Log("State Change");
         if (newState == 0)
         {
             StartCoroutine(WaitForNextAttack());
