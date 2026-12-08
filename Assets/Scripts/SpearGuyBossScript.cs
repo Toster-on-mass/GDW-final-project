@@ -21,6 +21,9 @@ public class SpearGuyBossScript : MonoBehaviour
     private Rigidbody bossRB;
     private PlayerMovementScript player;
     private float facingDir = 1.0f;
+    public MeshRenderer meshRender;
+    public Material debugMat1;
+    public Material debugMat2;
 
     void Start()
     {
@@ -43,7 +46,7 @@ public class SpearGuyBossScript : MonoBehaviour
     void GravityLogic()
     {
         bossRB.linearVelocity = new Vector3(bossRB.linearVelocity.x, bossRB.linearVelocity.y + (-gravityStrength * Time.deltaTime), bossRB.linearVelocity.z);
-        if (transform.position.y < floorPos)
+        if (GroundCheck())
         {
             transform.position = new Vector3(transform.position.x, floorPos, transform.position.z);
         }
@@ -82,11 +85,15 @@ public class SpearGuyBossScript : MonoBehaviour
     IEnumerator WaitForNextAttack()
     {
         doingGravity = true;
+        while (!GroundCheck())
+        {
+            yield return new WaitForSeconds(0.05f);
+        }
         bossRB.linearVelocity = new Vector3(0, 0, 0);
         yield return new WaitForSeconds(attackWaitTime + Random.Range(-0.3f, 0.3f));
 
-        int randNumber = Random.Range(1, 4);
-        if (randNumber == 3)
+        int randNumber = Random.Range(2, 3);
+        if (randNumber == 2)
         {
             ChangeState(2);
         }
@@ -101,15 +108,18 @@ public class SpearGuyBossScript : MonoBehaviour
     {
         doingGravity = false;
         bossRB.linearVelocity = new Vector3(0,0,0);
+        meshRender.material = debugMat2;
         yield return new WaitForSeconds(0.4f);
         bossRB.linearVelocity = new Vector3(dashSpeed * facingDir, 0, bossRB.linearVelocity.z);
         yield return new WaitForSeconds(dashTime + Random.Range(-0.1f, 0.1f));
+        meshRender.material = debugMat1;
         ChangeState(0);
     }
 
     IEnumerator JumpBack()
     {
         doingGravity = true;
+        bossRB.linearVelocity = new Vector3(0, 0, 0);
         bossRB.AddForce(new Vector3(jumpBackPower * -facingDir, jumpPower, 0), ForceMode.Impulse);
         yield return new WaitForSeconds(jumpWaitTime);
 
@@ -151,5 +161,10 @@ public class SpearGuyBossScript : MonoBehaviour
         {
             transform.position = new Vector3(6, transform.position.y, transform.position.z);
         }
+    }
+
+    bool GroundCheck()
+    {
+        return transform.position.y <= floorPos;
     }
 }

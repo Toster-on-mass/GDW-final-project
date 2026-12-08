@@ -70,7 +70,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 31321ba15b8f8eb4c954353edc038b1d, type: 2}
+  - {fileID: 2100000, guid: 323864aa59d11c54aa7c85ec609d0790, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -155,16 +155,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpearGuyBossScript
   activeState: 0
-  gravityStrength: 9
-  jumpPower: 26
+  gravityStrength: 12
+  jumpPower: 7
   jumpBackPower: 4
   dashSpeed: 12
-  attackWaitTime: 2
+  attackWaitTime: 0.8
   dashTime: 0.5
   jumpWaitTime: 0.3
   doingGravity: 1
   floorPos: -2
   sideWalls: 7.5
+  meshRender: {fileID: 8165915833228502723}
+  debugMat1: {fileID: 2100000, guid: 323864aa59d11c54aa7c85ec609d0790, type: 2}
+  debugMat2: {fileID: 2100000, guid: 429257e2a1f19fb409379b5154e46122, type: 2}
 --- !u!114 &5472239446881262281
 MonoBehaviour:
   m_ObjectHideFlags: 0
