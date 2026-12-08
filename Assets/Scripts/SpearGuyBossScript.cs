@@ -26,6 +26,7 @@ public class SpearGuyBossScript : MonoBehaviour
     {
         bossRB = gameObject.GetComponent<Rigidbody>();
         player = GameObject.Find("Player").GetComponent<PlayerMovementScript>();
+        SpawnPosition();
         ChangeState(0);
     }
 
@@ -138,5 +139,17 @@ public class SpearGuyBossScript : MonoBehaviour
     public void Death()
     {
         Destroy(gameObject);
+    }
+
+    void SpawnPosition()
+    {
+        if (player.transform.position.x > 0)
+        {
+            transform.position = new Vector3(-6, transform.position.y, transform.position.z);
+        }
+        else
+        {
+            transform.position = new Vector3(6, transform.position.y, transform.position.z);
+        }
     }
 }
