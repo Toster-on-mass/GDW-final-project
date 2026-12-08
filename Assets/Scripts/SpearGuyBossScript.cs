@@ -92,7 +92,7 @@ public class SpearGuyBossScript : MonoBehaviour
         bossRB.linearVelocity = new Vector3(0, 0, 0);
         yield return new WaitForSeconds(attackWaitTime + Random.Range(-0.3f, 0.3f));
 
-        int randNumber = Random.Range(2, 3);
+        int randNumber = Random.Range(1, 3);
         if (randNumber == 2)
         {
             ChangeState(2);
@@ -113,6 +113,7 @@ public class SpearGuyBossScript : MonoBehaviour
         bossRB.linearVelocity = new Vector3(dashSpeed * facingDir, 0, bossRB.linearVelocity.z);
         yield return new WaitForSeconds(dashTime + Random.Range(-0.1f, 0.1f));
         meshRender.material = debugMat1;
+        bossRB.linearVelocity = new Vector3(bossRB.linearVelocity.x*0.2f, 0, 0);
         ChangeState(0);
     }
 

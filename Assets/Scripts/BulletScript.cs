@@ -12,10 +12,11 @@ public class BulletScript : MonoBehaviour
     public float speed = 10.0f;
     public bool fired = false;
     public float lastTime = 1.5f;
+    public BoxCollider bulltetBoxCollider;
 
     void Start()
     {
-        
+        bulltetBoxCollider = gameObject.GetComponent<BoxCollider>();
     }
 
     // Update is called once per frame
@@ -23,11 +24,13 @@ public class BulletScript : MonoBehaviour
     {
         if (fired)
         {
+            bulltetBoxCollider.enabled = true;
             FiredLogic();
             StartCoroutine(WaitForEnd());
         }
         else
         {
+            bulltetBoxCollider.enabled = false;
             ChargeLogic();
         }
     }
