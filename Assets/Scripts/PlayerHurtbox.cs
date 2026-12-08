@@ -5,6 +5,7 @@ public class PlayerHurtbox : MonoBehaviour
 {
     public bool iFramesActive = false;
     public float iFramesLength = 3.0f;
+    public PlayerHPManagerScript playerHPManager;
     void Start()
     {
         
@@ -28,6 +29,7 @@ public class PlayerHurtbox : MonoBehaviour
                 {
                     Destroy(other.gameObject);
                 }
+                playerHPManager.TakeDamage(1);
                 Debug.Log("Got hit by hitbox");
             }
         }
