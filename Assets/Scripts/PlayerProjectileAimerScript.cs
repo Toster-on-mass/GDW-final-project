@@ -55,7 +55,7 @@ public class PlayerProjectileAimerScript : MonoBehaviour
         }
     }
 
-    Vector2 GetAimDir()
+    public Vector2 GetAimDir()
     {
         Vector2 aimDir = playerMovement.vecAimingDirection;
 

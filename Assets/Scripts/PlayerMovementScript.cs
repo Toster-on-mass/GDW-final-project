@@ -5,7 +5,7 @@ using UnityEngine.InputSystem;
 public class PlayerMovementScript : MonoBehaviour
 {
 
-    private Rigidbody playerRB;
+    public Rigidbody playerRB;
 
     public float moveSpeed = 10.0f;
     public float jumpPower = 20.0f;
@@ -78,7 +78,7 @@ public class PlayerMovementScript : MonoBehaviour
 
     public bool OnGroundCheck()
     {
-        return (transform.position.y < -2.0f);
+        return (transform.position.y <= -2.0f);
     }
 
     public void BulletBounceStart()

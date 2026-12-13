@@ -654,6 +654,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d08aca107ceaafd4d8e81376db12c30e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovementScript
+  playerRB: {fileID: 0}
   moveSpeed: 150
   jumpPower: 12
   gravityStrength: 90
@@ -1623,7 +1624,7 @@ MonoBehaviour:
   damageTaken: 0
   phase1Damage: 200
   phase2Damage: 300
-  phase3Damage: 800
+  phase3Damage: 670
   bossPrefabPhase1: {fileID: 6890854749749735085, guid: 2d7e68d8d3decbd4287f16a7250622b1, type: 3}
   bossPrefabPhase2: {fileID: 2326473123638175062, guid: 54cf20f8f9856f346936561bc81d738e, type: 3}
 --- !u!1 &1635513570
@@ -1874,6 +1875,7 @@ GameObject:
   - component: {fileID: 2146042811}
   - component: {fileID: 2146042812}
   - component: {fileID: 2146042813}
+  - component: {fileID: 2146042814}
   m_Layer: 0
   m_Name: PlayerSprite
   m_TagString: Untagged
@@ -1977,6 +1979,23 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &2146042814
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2146042810}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93996e3d85f53e54e99077fa8a6527ee, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerSpriteScript
+  animator: {fileID: 2146042813}
+  playerMovement: {fileID: 426557342}
+  playerProjectile: {fileID: 1494871247}
+  playerHurtbox: {fileID: 808699856}
+  spriteRender: {fileID: 2146042812}
 --- !u!1001 &3229494382110706373
 PrefabInstance:
   m_ObjectHideFlags: 0
