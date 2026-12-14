@@ -11,11 +11,18 @@ public class DynomiteScript : MonoBehaviour
     public float facingDirection = -1.0f;
     public float sideTheshold = 7.0f;
     public float bottomDirection = -2.7f;
+    public SpriteRenderer sprite;
+    public float roationSpeed = 200.0f;
 
     void Start()
     {
         dynRB = gameObject.GetComponent<Rigidbody>();
         dynRB.AddForce(new Vector3(sideInpulse * facingDirection, upImpulse, 0), ForceMode.Impulse);
+        roationSpeed += Random.Range(-100.0f, 100.0f);
+        if (Random.Range(0, 1) == 1)
+        {
+            roationSpeed *= -1.0f;
+        }
     }
 
     // Update is called once per frame
@@ -23,6 +30,7 @@ public class DynomiteScript : MonoBehaviour
     {
         SideBounceCheck();
         BottomCheck();
+        DoRotate();
     }
 
     void SideBounceCheck()
@@ -42,5 +50,10 @@ public class DynomiteScript : MonoBehaviour
         {
             Destroy(gameObject);
         }
+    }
+
+    void DoRotate()
+    {
+        sprite.transform.Rotate(new Vector3(0, 0, roationSpeed * Time.deltaTime));
     }
 }
