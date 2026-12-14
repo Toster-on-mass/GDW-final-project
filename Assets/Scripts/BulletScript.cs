@@ -13,6 +13,8 @@ public class BulletScript : MonoBehaviour
     public bool fired = false;
     public float lastTime = 1.5f;
     public BoxCollider bulltetBoxCollider;
+    public SpriteRenderer sprite;
+    public float rotationSpeed = 300.0f;
 
     void Start()
     {
@@ -33,6 +35,7 @@ public class BulletScript : MonoBehaviour
             bulltetBoxCollider.enabled = false;
             ChargeLogic();
         }
+        RotateSprite();
     }
 
     void FiredLogic()
@@ -96,5 +99,10 @@ public class BulletScript : MonoBehaviour
     public float CalculateDamage()
     {
         return Mathf.Pow(4, ((chargeAmount * 3) + 1)); //(4)**((chargeAmount*3)+1)
+    }
+
+    void RotateSprite()
+    {
+        sprite.transform.Rotate(new Vector3(0, 0, rotationSpeed * Time.deltaTime * (+1.0f + (chargeAmount*3))));
     }
 }
