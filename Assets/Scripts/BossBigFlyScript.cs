@@ -18,6 +18,8 @@ public class BossBigFlyScript : MonoBehaviour
 
     public GameObject dynPrefab;
     public GameObject bigBombPrefab;
+    public Animator animator;
+    public SpriteRenderer sprite;
 
     void Start()
     {
@@ -31,6 +33,7 @@ public class BossBigFlyScript : MonoBehaviour
         {
             Move();
         }
+        GetSpriteDirection();
     }
 
     void ChangeState(int newState)
@@ -72,6 +75,7 @@ public class BossBigFlyScript : MonoBehaviour
 
     IEnumerator ThreeDropAttack()
     {
+        animator.SetBool("AttackDyn", true);
         yield return new WaitForSeconds(0.8f);
         SpawnDyn();
         yield return new WaitForSeconds(0.8f);
@@ -79,15 +83,18 @@ public class BossBigFlyScript : MonoBehaviour
         yield return new WaitForSeconds(0.8f);
         SpawnDyn();
         yield return new WaitForSeconds(0.8f);
+        animator.SetBool("AttackDyn", false);
         ChangeState(0);
     }
 
     IEnumerator BigBombAttack()
     {
         moving = false;
+        animator.SetBool("AttackBigBimb", true);
         yield return new WaitForSeconds(0.8f);
         SpawnBigBomb();
         yield return new WaitForSeconds(2.0f);
+        animator.SetBool("AttackBigBimb", false);
         moving = true;
         ChangeState(0);
     }
@@ -105,5 +112,17 @@ public class BossBigFlyScript : MonoBehaviour
     public void Death()
     {
         Destroy(gameObject);
+    }
+
+    void GetSpriteDirection()
+    {
+        if (moveDir > 0)
+        {
+            sprite.flipX = true;
+        }
+        else
+        {
+            sprite.flipX = false;
+        }
     }
 }
