@@ -3,6 +3,7 @@ using UnityEngine;
 public class PlayerProjectileAimerScript : MonoBehaviour
 {
     public float positionOffset = 1.0f;
+    public Vector2 constantPositionOffset;
     public PlayerMovementScript playerMovement;
 
     public GameObject bulletPrefab;
@@ -31,6 +32,7 @@ public class PlayerProjectileAimerScript : MonoBehaviour
     {
         Vector2 aimDir = GetAimDir();
         Vector3 transformOffset = new Vector3(aimDir.x, aimDir.y, 0) * positionOffset;
+        transformOffset = new Vector3(transformOffset.x + constantPositionOffset.x, transformOffset.y + constantPositionOffset.y, 0);
         transform.position = playerMovement.gameObject.transform.position + transformOffset;
     }
 
