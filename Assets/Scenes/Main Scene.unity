@@ -492,8 +492,8 @@ Transform:
   m_GameObject: {fileID: 410474096}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 10.7, z: 0}
-  m_LocalScale: {x: 17.835476, y: 1, z: 11.254}
+  m_LocalPosition: {x: 0.08, y: 10.3323, z: 0}
+  m_LocalScale: {x: 18.761753, y: 1.7355819, z: 11.254}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -1433,6 +1433,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerProjectileAimerScript
   positionOffset: 1.3
+  constantPositionOffset: {x: 0, y: 0.2}
   playerMovement: {fileID: 426557342}
   bulletPrefab: {fileID: 1295583638963608491, guid: d7ed9a29442eaed429bff1a43ac89e02, type: 3}
   activeBullet: {fileID: 0}

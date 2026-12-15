@@ -24,6 +24,12 @@ public class SpearGuyBossScript : MonoBehaviour
     public MeshRenderer meshRender;
     public Material debugMat1;
     public Material debugMat2;
+    public SpriteRenderer sprite;
+    public Sprite spr_idle;
+    public Sprite spr_idleAir;
+    public Sprite spr_charge;
+    public Sprite spr_chargeAir;
+    public Sprite spr_dash;
 
     void Start()
     {
@@ -87,8 +93,10 @@ public class SpearGuyBossScript : MonoBehaviour
         doingGravity = true;
         while (!GroundCheck())
         {
+            sprite.sprite = spr_idleAir;
             yield return new WaitForSeconds(0.05f);
         }
+        sprite.sprite = spr_idle;
         bossRB.linearVelocity = new Vector3(0, 0, 0);
         yield return new WaitForSeconds(attackWaitTime + Random.Range(-0.3f, 0.3f));
 
@@ -109,10 +117,31 @@ public class SpearGuyBossScript : MonoBehaviour
         doingGravity = false;
         bossRB.linearVelocity = new Vector3(0,0,0);
         meshRender.material = debugMat2;
+
+        if (GroundCheck())
+        {
+            sprite.sprite = spr_charge;
+        }
+        else
+        {
+            sprite.sprite = spr_chargeAir;
+        }
+
         yield return new WaitForSeconds(0.4f);
+        sprite.sprite = spr_dash;
         bossRB.linearVelocity = new Vector3(dashSpeed * facingDir, 0, bossRB.linearVelocity.z);
         yield return new WaitForSeconds(dashTime + Random.Range(-0.1f, 0.1f));
         meshRender.material = debugMat1;
+
+        if (GroundCheck())
+        {
+            sprite.sprite = spr_idle;
+        }
+        else
+        {
+            sprite.sprite = spr_idleAir;
+        }
+
         bossRB.linearVelocity = new Vector3(bossRB.linearVelocity.x*0.2f, 0, 0);
         ChangeState(0);
     }
@@ -122,6 +151,7 @@ public class SpearGuyBossScript : MonoBehaviour
         doingGravity = true;
         bossRB.linearVelocity = new Vector3(0, 0, 0);
         bossRB.AddForce(new Vector3(jumpBackPower * -facingDir, jumpPower, 0), ForceMode.Impulse);
+        sprite.sprite = spr_idleAir;
         yield return new WaitForSeconds(jumpWaitTime);
 
         int randNumber = Random.Range(1, 4);
@@ -140,10 +170,12 @@ public class SpearGuyBossScript : MonoBehaviour
         if (player.transform.position.x > transform.position.x)
         {
             facingDir = 1.0f;
+            sprite.flipX = true;
         }
         else
         {
             facingDir = -1.0f;
+            sprite.flipX = false;
         }
     }
 
