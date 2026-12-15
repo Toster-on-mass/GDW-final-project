@@ -5,6 +5,7 @@ public class PlayerHPManagerScript : MonoBehaviour
 {
     public int currentHP = 5;
     public TextMeshProUGUI hpUILabel;
+    public PlayerHPHeartsScript hpHearts;
     void Start()
     {
         
@@ -20,5 +21,6 @@ public class PlayerHPManagerScript : MonoBehaviour
     {
         currentHP -= damageAmount;
         hpUILabel.text = "hp = " + currentHP;
+        hpHearts.UpdateHP(currentHP);
     }
 }
