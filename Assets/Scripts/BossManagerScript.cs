@@ -1,4 +1,6 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 
 public class BossManagerScript : MonoBehaviour
 {
@@ -14,8 +16,12 @@ public class BossManagerScript : MonoBehaviour
     private GameObject savedBoss1;
     private GameObject savedBoss2;
 
+    public InputSystem_Actions controls;
+
     void Start()
     {
+        controls = new InputSystem_Actions();
+        controls.Enable();
         NextPhase();
     }
 
@@ -23,6 +29,11 @@ public class BossManagerScript : MonoBehaviour
     void Update()
     {
         NextPhaseCheck();
+
+        if (currentPhase == 4 && controls.Player.Attack.triggered)
+        {
+            SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+        }
     }
 
     void NextPhaseCheck()

@@ -1,5 +1,6 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class PlayerHPManagerScript : MonoBehaviour
 {
@@ -22,5 +23,10 @@ public class PlayerHPManagerScript : MonoBehaviour
         currentHP -= damageAmount;
         hpUILabel.text = "hp = " + currentHP;
         hpHearts.UpdateHP(currentHP);
+
+        if (currentHP <= 0)
+        {
+            SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+        }
     }
 }
